@@ -53,7 +53,7 @@ static const struct option long_options[] = {
 	{NULL, 0, NULL, 0},
 };
 
-static void print_usage(FILE * stream, char *app_name, int exit_code)
+static void print_usage(FILE *stream, const char *app_name, int exit_code)
 {
 	fprintf(stream, "Usage: %s [options]\n", app_name);
 	fprintf(stream,
@@ -94,7 +94,7 @@ int main(int argc, char **argv)
 {
 	int fd;			/* File handler for HW watchdog */
 	int bootstatus;		/* HW Watchdog last boot status */
-	char *dev = WATCHDOGDEV;/* HW Watchdog default device file */
+	const char *dev = WATCHDOGDEV;/* HW Watchdog default device file */
 
 	int next_option;	/* getopt iteration var */
 	int wd_timeout;		/* when HW watchdog goes balistic */
